@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>家庭年菜抽籤 🎉</title>
+  <style>
+    body {
+      font-family: "PingFang TC","Microsoft JhengHei",sans-serif;
+      background: #fff8e1;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 { color: #bf360c; }
+    button {
+      font-size: 18px;
+      padding: 10px 22px;
+      background: #e64a19;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button:hover { background: #d84315; }
+    select,input {
+      font-size: 16px;
+      padding: 6px 8px;
+      margin: 6px;
+    }
+    .box {
+      max-width: 420px;
+      margin: 16px auto;
+      text-align: left;
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .box h3 {
+      margin: 6px 0;
+      color: #bf360c;
+    }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+
+<h1>🧨 家庭年菜抽籤器 🧨</h1>
+
+<div>
+  抽幾道菜：
+  <input type="number" id="numDraw" value="4" min="1" max="50">
+</div>
+
+<div>
+  類別：
+  <select id="category">
+    <option value="all">全部</option>
+    <option value="meat">葷食</option>
+    <option value="seafood">海鮮</option>
+    <option value="vegetarian">素食</option>
+  </select>
+</div>
+
+<button onclick="drawDishes()">開始抽籤 🎲</button>
+
+<div class="box">
+  <h3>🍽️ 抽到的菜</h3>
+  <ul id="pickedList"></ul>
+</div>
+
+<div class="box">
+  <h3>📜 剩餘菜單</h3>
+  <ul id="remainingList"></ul>
+</div>
+
+<script>
+const allDishes = {
+  meat: [
+    "白斬雞","三杯雞","東坡肉","滷豬腳","紅燒獅子頭",
+    "梅干扣肉","糖醋排骨","蒜泥白肉","客家小炒",
+    "蔥爆牛肉","紅燒牛腩","麻油雞","鹽水鴨",
+    "京醬肉絲","回鍋肉","醬爆雞丁","燒鴨","脆皮燒肉"
+  ],
+  seafood: [
+    "清蒸石斑","蒜蓉蒸蝦","油爆蝦","紅燒黃魚","五味中卷",
+    "紹興醉蝦","蔥油鮮魚","豆酥鱈魚","避風塘炒蟹",
+    "鹽焗蝦","干貝炒蘆筍","三杯中卷","清炒花枝"
+  ],
+  vegetarian: [
+    "素佛跳牆","四喜烤麩","紅燒豆腐","香菇炒青菜",
+    "蓮藕木耳","蒜炒高麗菜","麻油猴頭菇",
+    "素宮保雞丁","紅燒南瓜","清炒山藥",
+    "豆皮捲","素什錦","涼拌木耳","素獅子頭",
+    "金沙杏鮑菇","芋頭燒香菇","白菜滷"
+  ]
+};
+
+function drawDishes() {
+  let num = parseInt(document.getElementById("numDraw").value);
+  let cat = document.getElementById("category").value;
+
+  let source = [];
+  if (cat === "all") {
+    source = [...allDishes.meat, ...allDishes.seafood, ...allDishes.vegetarian];
+  } else {
+    source = [...allDishes[cat]];
+  }
+
+  if (num < 1) num = 1;
+  if (num > source.length) num = source.length;
+
+  let picked = [];
+  let remaining = [...source];
+
+  for (let i = 0; i < num; i++) {
+    const idx = Math.floor(Math.random() * remaining.length);
+    picked.push(remaining.splice(idx, 1)[0]);
+  }
+
+  document.getElementById("pickedList").innerHTML =
+    picked.map(d => `<li>🍽️ ${d}</li>`).join("");
+
+  document.getElementById("remainingList").innerHTML =
+    remaining.map(d => `<li>${d}</li>`).join("");
+}
+</script>
+
+</body>
+</html>
